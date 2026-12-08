@@ -44,8 +44,8 @@ Integra DataSets de sondajes (`Collar`, `Survey`, `Lithology`, `Alteration` y `A
 Gem_ParDesert/
 |-- assets/          # Capturas PNG del tablero
 |-- data/raw/        # Bases de datos crudas (Litos.xlsx, PED_S_2016.xlsx)
-|-- powerbi/         # Archivo .pbix, recursos SVG y exportaci�n en PDF
-|-- sql/             # Scripts DDL y vistas anal�ticas 3D
+|-- powerbi/         # Archivo .pbix, recursos SVG y exportación en PDF
+|-- sql/             # Scripts DDL y vistas analíticas 3D
 |-- src/             # Scripts de carga y pipeline en Python
 |-- requirements.txt
 |-- README.md
@@ -54,5 +54,5 @@ Gem_ParDesert/
 
 ## Fuente de Datos y Nota Legal
 
-* **Fuente:** Elaboración propia a partir de datos públicos extraídos de **SIGEX �?" Sernageomin (Chile)**.
+* **Fuente:** Elaboración propia a partir de datos públicos extraídos de **SIGEX - Sernageomin (Chile)**.
 * **Aviso:** La identidad corporativa (*PDD*) fue creada exclusivamente con fines de portafolio técnico.
