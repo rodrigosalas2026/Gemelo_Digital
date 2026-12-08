@@ -26,8 +26,8 @@ CREATE TABLE Collar (
     Azimut FLOAT NULL,
     Datum VARCHAR(30) NULL,
     Proyeccion VARCHAR(30) NULL,
-    Fecha_Inicio VARCHAR(30) NULL,
-    Fecha_Termino VARCHAR(30) NULL,
+    Fecha_Inicio DATE NULL,
+    Fecha_Termino DATE NULL,
     Ejecucion VARCHAR(50) NULL,
     CONSTRAINT PK_Collar PRIMARY KEY (ID_Sondaje)
 );
@@ -84,4 +84,61 @@ CREATE TABLE Geologia (
     CONSTRAINT FK_Geologia_Collar FOREIGN KEY (ID_Sondaje) REFERENCES Collar (ID_Sondaje),
     CONSTRAINT FK_Geologia_Litologia FOREIGN KEY (Litologia) REFERENCES Litologia (Litologia)
 );
+GO
+
+-- ========================================================================================
+-- CREACIÓN DE VISTAS PARA MODELO DE POWER BI
+-- ========================================================================================
+
+-- Vista 1: Dimensión Collar con días de perforación y año de campaña calculados
+CREATE OR ALTER VIEW vw_Collar_Completo AS
+SELECT 
+    ID_Sondaje,
+    Region,
+    Blanco,
+    Este_m,
+    Norte_m,
+    Cota_m,
+    Largo_m,
+    Tipo_Pozo,
+    Dip,
+    Azimut,
+    Datum,
+    Proyeccion,
+    Fecha_Inicio,
+    Fecha_Termino,
+    DATEDIFF(DAY, Fecha_Inicio, Fecha_Termino) + 1 AS Dias_Perforacion,
+    YEAR(Fecha_Inicio) AS Anio_Campana,
+    Ejecucion
+FROM Collar;
+GO
+
+-- Vista 2: Hechos Geoquímica con coordenadas 3D precalculadas (Desurvey lineal)
+CREATE OR ALTER VIEW vw_Trazas_Geoquimica_3D AS
+SELECT 
+    Q.ID_Sondaje,
+    Q.Num_Muestra,
+    Q.Desde_m,
+    Q.Hasta_m,
+    ROUND(Q.Hasta_m - Q.Desde_m, 2) AS Largo_Tramo_m,
+    Q.Cu_pct,
+    Q.CuS_pct,
+    Q.Fe_pct,
+    Q.Au_ppm,
+    Q.Ag_ppm,
+    Q.As_ppm,
+    Q.Mo_ppm,
+    Q.Pb_ppm,
+    Q.Zn_ppm,
+    Q.Tipo_Analisis,
+    Q.Laboratorio,
+    ROUND(C.Este_m  + Q.Desde_m * COS(RADIANS(ABS(C.Dip))) * SIN(RADIANS(C.Azimut)), 1) AS X1,
+    ROUND(C.Norte_m + Q.Desde_m * COS(RADIANS(ABS(C.Dip))) * COS(RADIANS(C.Azimut)), 1) AS Y1,
+    ROUND(C.Cota_m  - Q.Desde_m * SIN(RADIANS(ABS(C.Dip))), 1) AS Z1,
+    ROUND(C.Este_m  + Q.Hasta_m * COS(RADIANS(ABS(C.Dip))) * SIN(RADIANS(C.Azimut)), 1) AS X2,
+    ROUND(C.Norte_m + Q.Hasta_m * COS(RADIANS(ABS(C.Dip))) * COS(RADIANS(C.Azimut)), 1) AS Y2,
+    ROUND(C.Cota_m  - Q.Hasta_m * SIN(RADIANS(ABS(C.Dip))), 1) AS Z2
+FROM Geoquimica Q
+INNER JOIN Collar C 
+    ON Q.ID_Sondaje = C.ID_Sondaje;
 GO

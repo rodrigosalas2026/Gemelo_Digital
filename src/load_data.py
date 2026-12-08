@@ -51,7 +51,12 @@ df_collares = df_collares.rename(columns=nom_col_collar)
 
 # Eliminar datos duplicados del DataFrame
 df_collares = df_collares.drop_duplicates(subset=["ID_Sondaje"])
-print(df_collares)
+# print(df_collares)
+
+# Convertir fechas a formato Date
+df_collares["Fecha_Inicio"] = pd.to_datetime(df_collares["Fecha_Inicio"], dayfirst=True).dt.date
+df_collares["Fecha_Termino"] = pd.to_datetime(df_collares["Fecha_Termino"], dayfirst=True).dt.date
+
 
 # ====================== TABLA LITOLOGÍA ======================
 
@@ -361,28 +366,3 @@ df_geologia = df_geologia[
 
 print(df_geologia.head(5))
 print(df_geologia.info())
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

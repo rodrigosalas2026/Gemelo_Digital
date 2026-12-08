@@ -64,5 +64,16 @@ INNER JOIN Litologia L
 ORDER BY G.ID_Sondaje, G.Desde_m;
 GO
 
+-- ========================================================================================
+-- VALIDACIÓN DE VISTAS PARA POWER BI
+-- ========================================================================================
 
+SELECT TOP 10 
+    ID_Sondaje, Tipo_Pozo, Fecha_Inicio, Fecha_Termino, Dias_Perforacion, Anio_Campana
+FROM vw_Collar_Completo;
+GO
 
+SELECT TOP 10 
+    ID_Sondaje, Desde_m, Hasta_m, Cu_pct, X1, Y1, Z1, X2, Y2, Z2
+FROM vw_Trazas_Geoquimica_3D;
+GO

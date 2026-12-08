@@ -8,7 +8,14 @@ connection_url = f"mssql+pyodbc://{SERVER}/{DATABASE}?driver=ODBC+Driver+17+for+
 engine = sa.create_engine(connection_url, fast_executemany=True)
 
 # Inyección directa de datos a SQL Server en orden de llaves foráneas
-df_collares.to_sql("Collar", con=engine, if_exists="append", index=False)
+df_collares.to_sql(
+    "Collar",
+    con=engine,
+    if_exists="append",
+    index=False,
+    dtype={"Fecha_Inicio": sa.Date(), "Fecha_Termino": sa.Date()}
+)
+
 df_litologia.to_sql("Litologia", con=engine, if_exists="append", index=False)
 df_geoquimica.to_sql("Geoquimica", con=engine, if_exists="append", index=False)
 df_geologia.to_sql("Geologia", con=engine, if_exists="append", index=False)
