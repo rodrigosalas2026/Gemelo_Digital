@@ -1,8 +1,9 @@
 # Proyecto Paradero del Desierto (PDD) - Gemelo Digital Campaña de Sondajes
 
-![Power BI](https://shields.io)
-![SQL Server](https://shields.io)
-![Python](https://shields.io)
+[![Power BI](https://shields.io)](https://microsoft.com)
+[![SQL Server](https://shields.io)](https://microsoft.com)
+[![Python](https://shields.io)](https://python.org)
+[![DAX](https://shields.io)](https://microsoft.com)
 
 Prototipo de **Gemelo Digital (*Digital Twin*)** para la evaluación integral de campañas de exploración minera en el prospecto de pórfido cuprífero **Paradero del Desierto** (Región de Antofagasta, Chile). 
 
