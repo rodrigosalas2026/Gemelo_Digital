@@ -41,16 +41,14 @@ Integra DataSets de sondajes (`Collar`, `Survey`, `Lithology`, `Alteration` y `A
 
 ## Estructura del Proyecto
 
-```text
 Gem_ParDesert/
-â”œâ”€â”€ assets/          # Capturas PNG del tablero
-â”œâ”€â”€ data/raw/        # Bases de datos crudas (Litos.xlsx, PED_S_2016.xlsx)
-â”œâ”€â”€ powerbi/         # Archivo .pbix, recursos SVG y exportaciÃ³n en PDF
-â”œâ”€â”€ sql/             # Scripts DDL y vistas analÃ­ticas 3D
-â”œâ”€â”€ src/             # Scripts de carga y pipeline en Python
-â”œâ”€â”€ requirements.txt
-â””â”€â”€ README.md
-```
+|-- assets/          # Capturas PNG del tablero
+|-- data/raw/        # Bases de datos crudas (Litos.xlsx, PED_S_2016.xlsx)
+|-- powerbi/         # Archivo .pbix, recursos SVG y exportación en PDF
+|-- sql/             # Scripts DDL y vistas analíticas 3D
+|-- src/             # Scripts de carga y pipeline en Python
+|-- requirements.txt
+|-- README.md
 
 ---
 
