@@ -19,7 +19,7 @@ Integra DataSets de sondajes (`Collar`, `Survey`, `Lithology`, `Alteration` y `A
 * **Control operativo:** Rendimiento medio de `45,90 m/día`, distribución espacial de collares y perfil comparativo de profundidad (destacando `DDHPDD-01` con `506 m`).
 
 ### 2. Caracterización Geológica y Geometalúrgica
-![Caracterización Geológica](assets/2.Caracterización_pdd.png)
+![Caracterización Geológica](assets/2.Caracterizacion_pdd.png)
 * **Controles geológicos:** Relación entre metros mapeados y ley media (`1,298 % Cu`) por **Zona Mineral** y **Alteración Hidrotermal**.
 * **Indicador metalúrgico:** **Solubilidad de Cobre (`35,65 %`)** (`CuS = 0,48 %`) para discriminar zonas lixiviables frente a sulfuros primarios.
 * **Detalle geoquímico:** Perfil en profundidad y ranking dinámico de interceptos de alta ley (`PEDAR-07` con `41,44 % Cu`).
@@ -41,18 +41,43 @@ Integra DataSets de sondajes (`Collar`, `Survey`, `Lithology`, `Alteration` y `A
 
 ## Estructura del Proyecto
 
-## Estructura del Proyecto
-
 ```text
-Gem_ParDesert/
+Gemelo_Digital/
 |-- assets/          # Capturas PNG del tablero
-|-- data/raw/        # Bases de datos crudas (Litos.xlsx, PED_S_2016.xlsx)
+|-- data/raw/        # Bases de datos crudas locales (excluidas en .gitignore)
 |-- powerbi/         # Archivo .pbix, recursos SVG y exportación en PDF
 |-- sql/             # Scripts DDL y vistas analíticas 3D
 |-- src/             # Scripts de carga y pipeline en Python
 |-- requirements.txt
 |-- README.md
 ```
+
+---
+
+## Instalación y Uso
+
+### 1. Prerrequisitos
+* **Python 3.9+**
+* **SQL Server** (2019 o superior) con **ODBC Driver 17/18** instalado
+* **Power BI Desktop** (con soporte de scripting en Python habilitado)
+
+### 2. Configuración del Entorno
+Clona el repositorio e instala las dependencias necesarias:
+
+```bash
+git clone https://github.com/rodrigosalas2026/Gemelo_Digital
+cd Gemelo_Digital
+pip install -r requirements.txt
+```
+
+### 3. Ejecución del Pipeline
+1. **Base de datos:** Ejecuta `sql/schema.sql` en tu instancia de SQL Server para crear la base de datos y las tablas relacionales.
+2. **Carga y transformación (ETL):** Configura tus credenciales de conexión en `src/db_pipeline.py` (o archivo `.env`) y ejecuta el flujo de carga:
+   ```bash
+   python src/db_pipeline.py
+   ```
+3. **Cálculo 3D:** Ejecuta `sql/queries.sql` para generar las vistas analíticas con las coordenadas desurveyed (X, Y, Z).
+4. **Visualización:** Abre el archivo `.pbix` ubicado en `powerbi/` y actualiza el origen de datos apuntando a tu servidor local.
 
 ---
 
